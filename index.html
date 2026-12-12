@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>الخواص الجامدة للمحاليل - Amer Karim</title>
+<style>
+:root{--bg:#0a1220;--card:#141f30;--line:#243349;--ink:#e9eff8;--dim:#94a5be;--acc:#2dd4bf;--good:#34d399;--bad:#f87171}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,"Segoe UI",Tahoma,sans-serif;line-height:1.7}
+header{padding:28px 18px 8px;text-align:center}
+h1{margin:0 0 6px;font-size:1.45rem}
+.sub{color:var(--dim);font-size:.92rem;margin:0}
+main{max-width:940px;margin:0 auto;padding:14px 16px 48px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:14px 0}
+.card h2{margin:0 0 10px;font-size:1.05rem;color:var(--acc)}
+label{display:block;font-size:.9rem;color:var(--dim);margin:10px 0 4px}
+input[type=number]{width:100%;padding:9px 11px;border-radius:9px;border:1px solid var(--line);background:#0d1726;color:var(--ink);font-size:1rem}
+.row{display:flex;gap:12px;flex-wrap:wrap}
+.row>div{flex:1 1 160px}
+button{background:var(--acc);color:#03211d;border:0;border-radius:10px;padding:11px 18px;font-size:1rem;font-weight:700;cursor:pointer;margin-top:12px}
+button:hover{filter:brightness(1.08)}
+table{width:100%;border-collapse:collapse;margin-top:6px;font-size:.95rem}
+th,td{text-align:right;padding:8px 6px;border-bottom:1px solid var(--line)}
+th{color:var(--dim);font-weight:600;font-size:.85rem}
+td.v{font-variant-numeric:tabular-nums}
+.ltr{direction:ltr;unicode-bidi:isolate;display:inline-block}
+.err{color:var(--bad);font-size:.9rem;min-height:1.2em;margin-top:8px}
+footer{text-align:center;color:var(--dim);font-size:.82rem;padding:8px 16px 30px}
+</style>
+</head>
+<body>
+<header>
+  <h1>الخواص الجامدة للمحاليل</h1>
+  <p class="sub">ارتفاع الغليان، انخفاض التجمد، والضغط الأسموزي</p>
+</header>
+<main>
+  <div class="card">
+    <h2>المولالية من الكتل</h2>
+    <div class="row">
+      <div><label for="ms">كتلة المذاب (جم)</label><input type="number" id="ms" value="18" step="0.1" min="0.01"></div>
+      <div><label for="mm">الكتلة المولية للمذاب (جم/مول)</label><input type="number" id="mm" value="180" step="0.1" min="0.01"></div>
+      <div><label for="mw">كتلة المذيب (كجم)</label><input type="number" id="mw" value="0.5" step="0.05" min="0.01"></div>
+    </div>
+    <button id="go">احسب</button>
+    <div class="err" id="err"></div>
+    <table>
+      <tr><th>البند</th><th>القيمة</th></tr>
+      <tr><td>المولالية</td><td class="v"><span class="ltr" id="o-m">-</span></td></tr>
+      <tr><td>مولات المذاب</td><td class="v"><span class="ltr" id="o-n">-</span></td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h2>الغليان والتجمد</h2>
+    <div class="row">
+      <div><label for="kb">ثابت ارتفاع الغليان</label><input type="number" id="kb" value="0.512" step="0.001" min="0.001"></div>
+      <div><label for="kf">ثابت انخفاض التجمد</label><input type="number" id="kf" value="1.86" step="0.01" min="0.001"></div>
+      <div><label for="i">معامل فانت هوف</label><input type="number" id="i" value="1" step="1" min="1"></div>
+    </div>
+    <table>
+      <tr><th>البند</th><th>القيمة</th></tr>
+      <tr><td>ارتفاع درجة الغليان</td><td class="v"><span class="ltr" id="b-rise">-</span></td></tr>
+      <tr><td>درجة الغليان</td><td class="v"><span class="ltr" id="b-t">-</span></td></tr>
+      <tr><td>انخفاض درجة التجمد</td><td class="v"><span class="ltr" id="f-drop">-</span></td></tr>
+      <tr><td>درجة التجمد</td><td class="v"><span class="ltr" id="f-t">-</span></td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h2>الضغط الأسموزي</h2>
+    <div class="row">
+      <div><label for="mo">التركيز المولاري (مول/لتر)</label><input type="number" id="mo" value="0.1" step="0.01" min="0.001"></div>
+      <div><label for="temp">درجة الحرارة (كلفن)</label><input type="number" id="temp" value="298" step="1" min="1"></div>
+    </div>
+    <table>
+      <tr><th>البند</th><th>القيمة</th></tr>
+      <tr><td>الضغط الأسموزي (كيلو باسكال)</td><td class="v"><span class="ltr" id="p-kpa">-</span></td></tr>
+      <tr><td>الضغط الأسموزي (ضغط جوي)</td><td class="v"><span class="ltr" id="p-atm">-</span></td></tr>
+    </table>
+  </div>
+</main>
+<footer>Amer Karim - أداة تعليمية للكيمياء.</footer>
+<script src="lib.js?v=20261212"></script>
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  function fmt(n, d) { return Number(n).toFixed(d === undefined ? 4 : d); }
+  var mol = null;
+
+  function run() {
+    $('err').textContent = '';
+    mol = null;
+
+    try {
+      mol = Colligative.molality({
+        soluteMassG: Number($('ms').value),
+        molarMass: Number($('mm').value),
+        solventMassKg: Number($('mw').value)
+      });
+      $('o-m').textContent = fmt(mol.molality, 4) + ' مول/كجم';
+      $('o-n').textContent = fmt(mol.moles, 4) + ' مول';
+    } catch (e) {
+      $('o-m').textContent = '-';
+      $('o-n').textContent = '-';
+      $('err').textContent = e.message;
+    }
+
+    if (!mol) {
+      $('b-rise').textContent = '-';
+      $('b-t').textContent = '-';
+      $('f-drop').textContent = '-';
+      $('f-t').textContent = '-';
+      return;
+    }
+
+    try {
+      var b = Colligative.boiling({ molality: mol.molality, kb: Number($('kb').value), vanTHoff: Number($('i').value) });
+      $('b-rise').textContent = fmt(b.elevation, 4) + ' درجة';
+      $('b-t').textContent = fmt(b.boilingPointC, 4) + ' درجة مئوية';
+    } catch (e2) {
+      $('b-rise').textContent = '-';
+      $('b-t').textContent = '-';
+      $('err').textContent = e2.message;
+    }
+
+    try {
+      var f = Colligative.freezing({ molality: mol.molality, kf: Number($('kf').value), vanTHoff: Number($('i').value) });
+      $('f-drop').textContent = fmt(f.depression, 4) + ' درجة';
+      $('f-t').textContent = fmt(f.freezingPointC, 4) + ' درجة مئوية';
+    } catch (e3) {
+      $('f-drop').textContent = '-';
+      $('f-t').textContent = '-';
+      $('err').textContent = e3.message;
+    }
+  }
+
+  function runOsmotic() {
+    try {
+      var p = Colligative.osmotic({
+        molarity: Number($('mo').value),
+        temperatureK: Number($('temp').value),
+        vanTHoff: Number($('i').value)
+      });
+      $('p-kpa').textContent = fmt(p.pressureKPa, 3) + ' كيلو باسكال';
+      $('p-atm').textContent = fmt(p.pressureAtm, 4) + ' ضغط جوي';
+    } catch (e) {
+      $('p-kpa').textContent = '-';
+      $('p-atm').textContent = '-';
+      $('err').textContent = e.message;
+    }
+  }
+
+  function all() { run(); runOsmotic(); }
+
+  $('go').addEventListener('click', all);
+  var inputs = document.querySelectorAll('input[type=number]');
+  for (var k = 0; k < inputs.length; k++) inputs[k].addEventListener('change', all);
+  all();
+})();
+</script>
+</body>
+</html>

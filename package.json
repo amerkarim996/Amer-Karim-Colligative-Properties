@@ -1,0 +1,19 @@
+{
+  "name": "amer-karim-colligative-properties",
+  "version": "1.0.0",
+  "description": "Boiling point elevation, freezing point depression and osmotic pressure with the van't Hoff factor - an Arabic chemistry study tool",
+  "main": "lib.js",
+  "scripts": {
+    "test": "node --test"
+  },
+  "keywords": [
+    "chemistry",
+    "solutions",
+    "colligative",
+    "osmotic",
+    "arabic",
+    "thanawiya"
+  ],
+  "author": "Amer Karim",
+  "license": "MIT"
+}
